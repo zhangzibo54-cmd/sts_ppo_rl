@@ -428,6 +428,7 @@ void search::GameAction::execute(GameContext &gc) const {
         } else {
             gc.drinkPotionAtIdx(getIdx1());
         }
+        return;
     }
 
     switch (gc.screenState) {
@@ -608,6 +609,10 @@ std::vector<search::GameAction> getAllMapActions(const sts::GameContext &gc) {
     } else {
         auto node = gc.map->getNode(gc.curMapNodeX, gc.curMapNodeY);
         for (int i = 0; i < node.edgeCount; ++i) {
+            auto edgeNode = gc.map->getNode(node.edges[i], gc.curMapNodeY+1);
+            if(edgeNode.room == Room::INVALID or edgeNode.room == Room::NONE){
+                continue;
+            }
             actions.emplace_back(node.edges[i]);
         }
     }

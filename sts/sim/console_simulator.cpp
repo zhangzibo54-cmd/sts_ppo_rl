@@ -243,7 +243,7 @@ void ConsoleSimulator::printActions(std::ostream &os) const {
 }
 
 void ConsoleSimulator::takeAction(const std::string &action) {
-
+    // non fight actions when meeting action input
     if (action.length() >= 14 && action.substr(0, 12) == "drink potion") {
         int idx = action[13]-'0';
         gc->drinkPotionAtIdx(idx);
@@ -296,7 +296,7 @@ void ConsoleSimulator::takeAction(const std::string &action) {
 
     if (gc->screenState == ScreenState::BATTLE && !battleSim.isInitialized()) {
         battleSim.initBattle(*gc);
-    }
+    } // start battle if meeting the monster caused by action  
 
 }
 

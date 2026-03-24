@@ -181,9 +181,11 @@ void search::BattleScumSearcher2::playoutRandom(BattleContext &state, std::vecto
                         if (c.requiresTarget() && state.monsters.monsterCount > 0) {
                             auto dist2 = std::uniform_int_distribution<int>(0, static_cast<int>(state.monsters.monsterCount)-1);
                             const int monsterIdx = dist(randGen);
-                            const auto &m = state.monsters.arr[monsterIdx];
-                            if (m.isTargetable()) {
-                                action = Action(ActionType::CARD, cardIdx, monsterIdx);
+                            if (monsterIdx >= 0 && monsterIdx < state.monsters.arr.size()){
+                                const auto &m = state.monsters.arr[monsterIdx];
+                                if (m.isTargetable()) {
+                                    action = Action(ActionType::CARD, cardIdx, monsterIdx);
+                                }
                             }
                         } else {
                             action = Action(ActionType::CARD, cardIdx);

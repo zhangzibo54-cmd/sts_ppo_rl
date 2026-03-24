@@ -1,0 +1,110 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug Benchmark for 3",
+            "type": "cppdbg",
+            "request": "launch",
+            // 1. 这里指向你的 exe 文件。
+            // 假设你的 exe 在 build 文件夹里，名字叫 benchmark.exe
+            "program": "${workspaceFolder}/build/benchmarkfor3.exe",
+            
+            // 2. 这里填写会导致崩溃的参数
+            // 注意：一定要用引号把每个数字包起来
+            "args": [
+                "agent_mt", 
+                "1",          // 线程数设为 1，这对于调试至关重要
+                "200", 
+                "0", 
+                "300",   
+                "1", 
+                "1"
+            ],
+            "stopAtEntry": false,
+            
+            // 3. 工作目录，通常设为 build 目录
+            "cwd": "${workspaceFolder}/build",
+            
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            
+            // 4. 调试器路径。根据你之前的报错日志，应该是这个路径
+            // 如果不对，请检查你电脑上 gdb.exe 的实际位置
+            "miDebuggerPath": "D:/DL/msys2/ucrt64/bin/gdb.exe",
+            
+            "setupCommands": [
+                {
+                    "description": "为 gdb 启用整齐打印",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "Debug Benchmark 3 with Seed",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/benchmarkfor3.exe",
+            "args": [
+                "agent_mt", 
+                "1",          
+                "200", 
+                "0", 
+                "30",   
+                "${input:seedInput}",  // 1. 将种子位置替换为输入变量
+                "1"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "D:/DL/msys2/ucrt64/bin/gdb.exe",
+            "setupCommands": [
+                {
+                    "description": "为 gdb 启用整齐打印",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "Debug Benchmark  with Seed",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/benchmark.exe",
+            "args": [
+                "agent_mt", 
+                "1",          
+                "200", 
+                "0", 
+                "30",   
+                "${input:seedInput}",  // 1. 将种子位置替换为输入变量
+                "1"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "D:/DL/msys2/ucrt64/bin/gdb.exe",
+            "setupCommands": [
+                {
+                    "description": "为 gdb 启用整齐打印",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+        
+    ],
+    "inputs": [
+        {
+            "id": "seedInput",
+            "type": "promptString",
+            "description": "请输入游戏种子 (Seed):",
+            "default": "1" // 默认值
+        }
+    ]
+}

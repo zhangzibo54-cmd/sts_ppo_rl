@@ -24,17 +24,9 @@ void doSomething() {
 
 
 int main() {
-    doSomething();
+    printf("%d\n", (int)RelicId::INVALID);
 
-    while (true) {
-        std::cout << "usage: seed character(I/S/D/W) ascensionLevel" << std::endl;
-
-        SimulatorContext simCtx;
-        ConsoleSimulator simulator;
-        simulator.play(std::cin, std::cout, simCtx);
-    }
-
-    return 0;
+    
 }
 
 #pragma clang diagnostic pop
